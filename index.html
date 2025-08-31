@@ -3,19 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>John Doe - Welcome to My Space</title>
+    <title>Vineeth - Welcome to My Space</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Custom styles for a polished look */
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #111827; /* Dark background */
-            color: #d1d5db; /* Light text */
+            background-color: #111827;
+            color: #d1d5db;
         }
-        /* Style for the typing cursor */
         .typed-cursor {
             opacity: 1;
             animation: blink 0.7s infinite;
@@ -25,7 +23,6 @@
             50% { opacity: 0; }
             100% { opacity: 1; }
         }
-        /* Animation for elements revealed on scroll */
         .reveal {
             opacity: 0;
             transform: translateY(30px);
@@ -35,9 +32,8 @@
             opacity: 1;
             transform: translateY(0);
         }
-        /* Active nav link style */
         .nav-link-active {
-            color: #38bdf8; /* Accent color */
+            color: #38bdf8;
         }
     </style>
 </head>
@@ -45,27 +41,23 @@
 
     <header id="header" class="bg-gray-900/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 transition-all duration-300">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold text-white tracking-wider">JD</a>
+            <a href="#" class="text-2xl font-bold text-white tracking-wider">VN</a>
             <nav class="hidden md:flex items-center space-x-8">
                 <a href="#hero" class="nav-link text-gray-300 hover:text-sky-400 transition-colors duration-300">Home</a>
                 <a href="#about" class="nav-link text-gray-300 hover:text-sky-400 transition-colors duration-300">About</a>
-                
                 <a href="https://tinyurl.com/Vk1709" target="_blank" class="font-semibold text-sky-400 hover:text-sky-300 transition-colors duration-300">Portfolio</a>
-                
                 <a href="#hobbies" class="nav-link text-gray-300 hover:text-sky-400 transition-colors duration-300">Hobbies</a>
                 <a href="#blog" class="nav-link text-gray-300 hover:text-sky-400 transition-colors duration-300">Blog</a>
                 <a href="#contact" class="nav-link text-gray-300 hover:text-sky-400 transition-colors duration-300">Contact</a>
             </nav>
             <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
             </button>
         </div>
         <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
             <a href="#hero" class="block py-2 text-gray-300 hover:text-sky-400">Home</a>
             <a href="#about" class="block py-2 text-gray-300 hover:text-sky-400">About</a>
-            
             <a href="https://tinyurl.com/Vk1709" target="_blank" class="block py-2 font-semibold text-sky-400 hover:text-sky-300">Portfolio</a>
-            
             <a href="#hobbies" class="block py-2 text-gray-300 hover:text-sky-400">Hobbies</a>
             <a href="#blog" class="block py-2 text-gray-300 hover:text-sky-400">Blog</a>
             <a href="#contact" class="block py-2 text-gray-300 hover:text-sky-400">Contact</a>
@@ -73,21 +65,22 @@
     </header>
 
     <main>
+        <!-- Hero -->
         <section id="hero" class="min-h-screen flex items-center bg-gray-900">
             <div class="container mx-auto px-6 text-center">
                 <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-4">
-                    Hi, I'm John Doe.
+                    Hi, I'm Vineeth.
                 </h1>
                 <p class="text-xl md:text-2xl font-medium text-sky-400 mb-8">
                     I love <span id="typed-text"></span>
                 </p>
-                
                 <a href="https://tinyurl.com/Vk1709" target="_blank" class="bg-sky-500 text-white font-semibold px-8 py-3 rounded-lg hover:bg-sky-600 transition-all duration-300 transform hover:scale-105">
                     View My Work
                 </a>
             </div>
         </section>
 
+        <!-- About -->
         <section id="about" class="py-20 lg:py-32">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-12 reveal">
@@ -96,116 +89,93 @@
                 </div>
                 <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-16">
                     <div class="md:w-1/3 reveal">
-                        <img src="https://placehold.co/600x600/1e293b/d1d5db?text=John+Doe" 
+                        <img src="https://placehold.co/600x600/1e293b/d1d5db?text=Vineeth" 
                              onerror="this.onerror=null;this.src='https://placehold.co/600x600/1e293b/d1d5db?text=Image+Not+Found';"
-                             alt="John Doe Portrait" class="rounded-full shadow-2xl mx-auto w-64 h-64 md:w-full md:h-auto object-cover">
+                             alt="Vineeth Portrait" class="rounded-full shadow-2xl mx-auto w-64 h-64 md:w-full md:h-auto object-cover">
                     </div>
                     <div class="md:w-2/3 text-lg text-gray-300 space-y-6 reveal">
-                        <p>Hello! I'm John Doe, a lifelong learner with a passion for technology, creativity, and problem-solving. I thrive on exploring new ideas and bringing them to life, whether through code or other creative outlets.</p>
-                        <p>My journey started with a fascination for how things work, which has led me down a path of continuous discovery. I enjoy connecting with people, sharing knowledge, and collaborating on interesting projects.</p>
-                        <p>When I'm not at my computer, you can find me exploring new hiking trails, experimenting with new recipes, or getting lost in a good book.</p>
+                        <p>Hello! I'm Vineeth, currently pursuing a B.Tech in Electronics and Communication Engineering. I’m passionate about technology, embedded systems, and building practical solutions.</p>
+                        <p>I’ve worked on projects involving <strong>8051 microcontrollers</strong>, <strong>ESP8266/ESP32 SmartRelay automation</strong>, <strong>Simulink-based communication systems</strong>, and <strong>computer vision</strong> (YOLO, OpenCV, TensorFlow).</p>
+                        <p>Beyond academics, I love exploring new tech trends, writing blogs, and experimenting with creative projects that combine electronics, coding, and real-world applications.</p>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Hobbies -->
         <section id="hobbies" class="py-20 lg:py-32 bg-gray-900">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-12 reveal">
                     <h2 class="text-3xl md:text-4xl font-bold text-white">Hobbies & Interests</h2>
-                    <p class="text-lg text-gray-400 mt-2">Things I do to unwind and recharge.</p>
+                    <p class="text-lg text-gray-400 mt-2">Things I enjoy outside academics.</p>
                     <div class="w-24 h-1 bg-sky-500 mx-auto mt-4 rounded"></div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-center">
                     <div class="bg-gray-800 p-8 rounded-lg reveal transform hover:-translate-y-2 transition-transform duration-300">
-                        <div class="text-sky-400 mb-4">
-                            <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-2">Hiking</h3>
-                        <p class="text-gray-400">Exploring nature's trails is my favorite way to clear my head and find inspiration.</p>
+                        <h3 class="text-2xl font-bold text-white mb-2">Tech Projects</h3>
+                        <p class="text-gray-400">I enjoy creating embedded systems, automation setups, and experimenting with IoT and microcontrollers.</p>
                     </div>
                     <div class="bg-gray-800 p-8 rounded-lg reveal transform hover:-translate-y-2 transition-transform duration-300">
-                        <div class="text-sky-400 mb-4">
-                             <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0c-.454-.303-.977-.454-1.5-.454V5.73c0-1.241.99-2.25 2.22-2.25h11.56c1.23 0 2.22 1.009 2.22 2.25v9.816zM12 13.5v-1.5m0-3v-1.5m0 9v-1.5"></path></svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-2">Cooking</h3>
-                        <p class="text-gray-400">I love experimenting with new recipes and the creative process of making a delicious meal.</p>
+                        <h3 class="text-2xl font-bold text-white mb-2">Blogging</h3>
+                        <p class="text-gray-400">I like sharing my learnings, project experiences, and insights on electronics and software development.</p>
                     </div>
                     <div class="bg-gray-800 p-8 rounded-lg reveal transform hover:-translate-y-2 transition-transform duration-300">
-                        <div class="text-sky-400 mb-4">
-                            <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-2">Reading</h3>
-                        <p class="text-gray-400">Getting lost in a good book, whether fiction or non-fiction, is my ultimate escape.</p>
+                        <h3 class="text-2xl font-bold text-white mb-2">Reading & Exploring</h3>
+                        <p class="text-gray-400">From research papers to blogs and books, I love exploring new ideas and staying curious.</p>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Blog -->
         <section id="blog" class="py-20 lg:py-32">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-12 reveal">
                     <h2 class="text-3xl md:text-4xl font-bold text-white">From The Blog</h2>
-                    <p class="text-lg text-gray-400 mt-2">A few thoughts and stories I've shared.</p>
+                    <p class="text-lg text-gray-400 mt-2">Some of my thoughts and projects.</p>
                     <div class="w-24 h-1 bg-sky-500 mx-auto mt-4 rounded"></div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <div class="bg-gray-800 rounded-lg overflow-hidden group reveal">
-                        <img src="https://placehold.co/600x400/1f2937/9ca3af?text=Blog+Post+1" class="w-full h-56 object-cover group-hover:opacity-80 transition-opacity duration-300" alt="Blog Post 1">
                         <div class="p-6">
-                            <p class="text-sm text-sky-400 mb-2">Technology | Aug 29, 2025</p>
-                            <h3 class="text-xl font-bold text-white mb-3">The Future of Web Development</h3>
-                            <p class="text-gray-400 mb-4">A look into the trends and technologies that are shaping the future of the web.</p>
-                            <a href="#" class="font-semibold text-white hover:text-sky-400 transition-colors duration-300">Read More &rarr;</a>
+                            <p class="text-sm text-sky-400 mb-2">IoT | 2025</p>
+                            <h3 class="text-xl font-bold text-white mb-3">SmartRelay with ESP8266 & Arduino</h3>
+                            <p class="text-gray-400 mb-4">How I built a Wi-Fi enabled relay control system with mobile app support.</p>
                         </div>
                     </div>
                     <div class="bg-gray-800 rounded-lg overflow-hidden group reveal">
-                        <img src="https://placehold.co/600x400/1f2937/9ca3af?text=Blog+Post+2" class="w-full h-56 object-cover group-hover:opacity-80 transition-opacity duration-300" alt="Blog Post 2">
                         <div class="p-6">
-                            <p class="text-sm text-sky-400 mb-2">Personal Growth | Aug 15, 2025</p>
-                            <h3 class="text-xl font-bold text-white mb-3">Lessons from a Year of Reading</h3>
-                            <p class="text-gray-400 mb-4">How reading 50 books in a year changed my perspective on learning and life.</p>
-                            <a href="#" class="font-semibold text-white hover:text-sky-400 transition-colors duration-300">Read More &rarr;</a>
+                            <p class="text-sm text-sky-400 mb-2">Communication Systems | 2025</p>
+                            <h3 class="text-xl font-bold text-white mb-3">QAM Transmitter & Receiver in Simulink</h3>
+                            <p class="text-gray-400 mb-4">Designing and simulating a QAM system from scratch using MATLAB/Simulink.</p>
                         </div>
                     </div>
                     <div class="bg-gray-800 rounded-lg overflow-hidden group reveal">
-                        <img src="https://placehold.co/600x400/1f2937/9ca3af?text=Blog+Post+3" class="w-full h-56 object-cover group-hover:opacity-80 transition-opacity duration-300" alt="Blog Post 3">
                         <div class="p-6">
-                            <p class="text-sm text-sky-400 mb-2">Travel | Aug 02, 2025</p>
-                            <h3 class="text-xl font-bold text-white mb-3">Finding Serenity in the Mountains</h3>
-                            <p class="text-gray-400 mb-4">A photo journal and reflection from my recent trip to the national park.</p>
-                            <a href="#" class="font-semibold text-white hover:text-sky-400 transition-colors duration-300">Read More &rarr;</a>
+                            <p class="text-sm text-sky-400 mb-2">AI & Vision | 2025</p>
+                            <h3 class="text-xl font-bold text-white mb-3">Fish Sorting with Computer Vision</h3>
+                            <p class="text-gray-400 mb-4">Using YOLO and OpenCV to classify fish species for automation projects.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Contact -->
         <section id="contact" class="py-20 lg:py-32 bg-gray-900">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-12 reveal">
                     <h2 class="text-3xl md:text-4xl font-bold text-white">Get In Touch</h2>
-                    <p class="text-lg text-gray-400 mt-2">I'd love to hear from you.</p>
+                    <p class="text-lg text-gray-400 mt-2">I'd love to connect with you.</p>
                     <div class="w-24 h-1 bg-sky-500 mx-auto mt-4 rounded"></div>
                 </div>
                 <div class="max-w-2xl mx-auto text-center reveal">
                     <p class="text-xl text-gray-300 mb-8">
-                        Whether you have a question, a project idea, or just want to say hello, feel free to reach out.
+                        Whether it’s about projects, collaboration, or just to say hi, feel free to reach out.
                     </p>
-                    <a href="mailto:hello@johndoe.com" class="inline-block bg-sky-500 text-white font-semibold text-lg px-10 py-4 rounded-lg hover:bg-sky-600 transition-all duration-300 transform hover:scale-105">
-                        hello@johndoe.com
+                    <a href="mailto:vineeth@example.com" class="inline-block bg-sky-500 text-white font-semibold text-lg px-10 py-4 rounded-lg hover:bg-sky-600 transition-all duration-300 transform hover:scale-105">
+                        vineeth@example.com
                     </a>
-                    <div class="mt-12 flex justify-center space-x-6">
-                        <a href="#" class="text-gray-400 hover:text-sky-400 transition-colors duration-300">
-                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.738 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" /></svg>
-                        </a>
-                        <a href="#" class="text-gray-400 hover:text-sky-400 transition-colors duration-300">
-                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg>
-                        </a>
-                        <a href="#" class="text-gray-400 hover:text-sky-400 transition-colors duration-300">
-                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.206v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-3.096 0 1.548 1.548 0 013.096 0zM6.55 8.165H3.456v8.59h3.096v-8.59zM17.633 2h-11.26a4.37 4.37 0 00-4.37 4.37v11.26a4.37 4.37 0 004.37 4.37h11.26a4.37 4.37 0 004.37-4.37V6.37A4.37 4.37 0 0017.633 2z" clip-rule="evenodd" /></svg>
-                        </a>
-                    </div>
                 </div>
             </div>
         </section>
@@ -213,20 +183,17 @@
 
     <footer class="bg-gray-900 border-t border-gray-800">
         <div class="container mx-auto px-6 py-8 text-center text-gray-400">
-            <p>&copy; 2025 John Doe. All Rights Reserved.</p>
+            <p>&copy; 2025 Vineeth. All Rights Reserved.</p>
         </div>
     </footer>
 
     <script>
     document.addEventListener('DOMContentLoaded', function() {
-        
-        // --- Typing Effect ---
         const typedTextSpan = document.getElementById('typed-text');
-        // Updated text array for a personal site
-        const textArray = ["learning new things.", "solving complex problems.", "creative writing.", "exploring the outdoors."];
+        const textArray = ["building IoT projects.", "working on communication systems.", "exploring computer vision.", "learning new technologies."];
         const typingDelay = 100;
         const erasingDelay = 50;
-        const newTextDelay = 2000; // Delay between current and next text
+        const newTextDelay = 2000;
         let textArrayIndex = 0;
         let charIndex = 0;
 
@@ -241,7 +208,6 @@
                 setTimeout(erase, newTextDelay);
             }
         }
-
         function erase() {
             if (charIndex > 0) {
                 if(!typedTextSpan.classList.contains('typed-cursor')) typedTextSpan.classList.add('typed-cursor');
@@ -255,41 +221,30 @@
                 setTimeout(type, typingDelay + 1100);
             }
         }
-        
         if (textArray.length) setTimeout(type, newTextDelay + 250);
 
-        // --- Mobile Menu Toggle ---
+        // Mobile Menu
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
         mobileMenuButton.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
         });
 
-        // --- Header Shadow on Scroll ---
+        // Header Shadow
         const header = document.getElementById('header');
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                header.classList.add('shadow-lg');
-            } else {
-                header.classList.remove('shadow-lg');
-            }
+            if (window.scrollY > 50) header.classList.add('shadow-lg');
+            else header.classList.remove('shadow-lg');
         });
 
-        // --- Scroll Reveal Animation ---
+        // Reveal Animation
         const revealElements = document.querySelectorAll('.reveal');
         const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
         }, { threshold: 0.1 });
+        revealElements.forEach(el => revealObserver.observe(el));
 
-        revealElements.forEach(el => {
-            revealObserver.observe(el);
-        });
-
-        // --- Active Nav Link Highlighting ---
+        // Active Nav Link
         const sections = document.querySelectorAll('section[id]');
         const navLinks = document.querySelectorAll('.nav-link');
         const navObserver = new IntersectionObserver((entries) => {
@@ -304,10 +259,7 @@
                 }
             });
         }, { rootMargin: '-50% 0px -50% 0px' });
-
-        sections.forEach(section => {
-            navObserver.observe(section);
-        });
+        sections.forEach(section => navObserver.observe(section));
     });
     </script>
 </body>
