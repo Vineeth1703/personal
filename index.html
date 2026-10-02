@@ -1,266 +1,325 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vineeth - Welcome to My Space</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #111827;
-            color: #d1d5db;
-        }
-        .typed-cursor {
-            opacity: 1;
-            animation: blink 0.7s infinite;
-        }
-        @keyframes blink {
-            0% { opacity: 1; }
-            50% { opacity: 0; }
-            100% { opacity: 1; }
-        }
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .nav-link-active {
-            color: #38bdf8;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Vineeth Kumar — Electronics and Communication Engineering student exploring embedded systems, IoT, communication systems, and computer vision.">
+  <title>Vineeth Kumar | ECE • Embedded Systems • IoT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['DM Sans', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] },
+        colors: { ink: '#080d18', panel: '#101827', line: '#243247', aqua: '#63e6d2', skyglow: '#73a8ff' },
+        boxShadow: { glow: '0 0 55px rgba(99,230,210,.12)' }
+      }}
+    };
+  </script>
+  <style>
+    :root { color-scheme: dark; --aqua:#63e6d2; }
+    * { box-sizing: border-box; }
+    body { background:#080d18; color:#e8eef8; font-family:'DM Sans',sans-serif; overflow-x:hidden; }
+    h1,h2,h3,.display { font-family:'Space Grotesk',sans-serif; }
+    ::selection { background:rgba(99,230,210,.28); color:#fff; }
+    .site-bg { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+      radial-gradient(ellipse at 12% 12%,rgba(50,91,156,.18),transparent 34%),
+      radial-gradient(ellipse at 85% 42%,rgba(28,131,125,.12),transparent 32%),
+      #080d18; }
+    .grid-overlay { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.2;
+      background-image:linear-gradient(rgba(150,180,220,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(150,180,220,.055) 1px,transparent 1px);
+      background-size:54px 54px; mask-image:linear-gradient(to bottom,black,transparent 88%); }
+    .glass { background:rgba(16,24,39,.68); border:1px solid rgba(148,163,184,.13); backdrop-filter:blur(18px); }
+    .gradient-text { background:linear-gradient(100deg,#f2f7ff 5%,#8feee0 52%,#8bb7ff 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .eyebrow { color:#8ce9db; letter-spacing:.19em; text-transform:uppercase; font-size:.72rem; font-weight:700; }
+    .section-title { font-size:clamp(2rem,4vw,3.2rem); line-height:1.08; letter-spacing:-.045em; }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .delay-1 { transition-delay:.08s; } .delay-2 { transition-delay:.16s; } .delay-3 { transition-delay:.24s; }
+    .nav-link { position:relative; color:#aab6c9; transition:color .2s ease; }
+    .nav-link::after { content:""; position:absolute; left:0; right:100%; bottom:-7px; height:2px; background:var(--aqua); transition:right .25s ease; }
+    .nav-link:hover,.nav-link.active { color:#f4fffd; }
+    .nav-link:hover::after,.nav-link.active::after { right:0; }
+    .btn-primary { background:var(--aqua); color:#07121a; box-shadow:0 8px 28px rgba(99,230,210,.16); transition:transform .25s ease,box-shadow .25s ease,background .25s ease; }
+    .btn-primary:hover { transform:translateY(-3px); background:#8af2e4; box-shadow:0 12px 34px rgba(99,230,210,.25); }
+    .btn-secondary { border:1px solid rgba(177,196,220,.24); background:rgba(255,255,255,.025); transition:all .25s ease; }
+    .btn-secondary:hover { border-color:rgba(99,230,210,.6); background:rgba(99,230,210,.07); transform:translateY(-3px); }
+    .card { background:linear-gradient(145deg,rgba(19,30,48,.9),rgba(12,19,32,.84)); border:1px solid rgba(148,163,184,.13); transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease; }
+    .card:hover { transform:translateY(-7px); border-color:rgba(99,230,210,.38); box-shadow:0 18px 50px rgba(0,0,0,.22),0 0 30px rgba(99,230,210,.045); }
+    .icon-tile { display:grid; place-items:center; width:46px;height:46px;border-radius:14px; color:#8ce9db; background:rgba(99,230,210,.08); border:1px solid rgba(99,230,210,.13); }
+    .orb { position:absolute; border-radius:9999px; filter:blur(1px); animation:float 8s ease-in-out infinite; }
+    .orb.one { width:230px;height:230px;right:7%;top:20%;background:radial-gradient(circle,rgba(99,230,210,.12),transparent 68%); }
+    .orb.two { width:290px;height:290px;left:2%;bottom:8%;background:radial-gradient(circle,rgba(115,168,255,.12),transparent 68%);animation-delay:-3s; }
+    @keyframes float { 0%,100%{transform:translate3d(0,0,0)} 50%{transform:translate3d(0,-18px,0)} }
+    .scroll-progress { transform-origin:left; transform:scaleX(0); }
+    .menu-open { display:flex!important; }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
 </head>
 <body class="antialiased">
+  <div class="site-bg"></div><div class="grid-overlay"></div>
+  <div id="progress" class="scroll-progress fixed left-0 top-0 z-[70] h-[2px] w-full bg-aqua"></div>
 
-    <header id="header" class="bg-gray-900/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold text-white tracking-wider">VN</a>
-            <nav class="hidden md:flex items-center space-x-8">
-                <a href="#hero" class="nav-link text-gray-300 hover:text-sky-400 transition-colors duration-300">Home</a>
-                <a href="#about" class="nav-link text-gray-300 hover:text-sky-400 transition-colors duration-300">About</a>
-                <a href="https://tinyurl.com/Vk1709" target="_blank" class="font-semibold text-sky-400 hover:text-sky-300 transition-colors duration-300">Portfolio</a>
-                <a href="#hobbies" class="nav-link text-gray-300 hover:text-sky-400 transition-colors duration-300">Hobbies</a>
-                <a href="#blog" class="nav-link text-gray-300 hover:text-sky-400 transition-colors duration-300">Blog</a>
-                <a href="#contact" class="nav-link text-gray-300 hover:text-sky-400 transition-colors duration-300">Contact</a>
-            </nav>
-            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-            </button>
+  <header id="header" class="fixed inset-x-0 top-0 z-50 border-b border-white/[.06] bg-ink/70 backdrop-blur-xl transition-all duration-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+      <a href="#home" class="group flex items-center gap-3" aria-label="Vineeth home">
+        <span class="grid h-10 w-10 place-items-center rounded-xl border border-aqua/20 bg-aqua/[.08] font-display text-sm font-bold text-aqua transition group-hover:rotate-[-6deg]">VK<span class="sr-only">.</span></span>
+        <span class="font-display text-sm font-semibold tracking-wide text-white sm:text-base">Vineeth Kumar<span class="ml-1 text-aqua">.</span></span>
+      </a>
+      <nav class="hidden items-center gap-8 text-sm md:flex" aria-label="Main navigation">
+        <a class="nav-link active" href="#home">Home</a><a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#focus">Focus</a><a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#journal">Journal</a><a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <a href="https://tinyurl.com/Vk1709" target="_blank" rel="noopener noreferrer" class="btn-secondary hidden rounded-full px-4 py-2 text-sm font-semibold text-white md:inline-flex">Portfolio <span class="ml-2 text-aqua">↗</span></a>
+      <button id="menuButton" class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-white md:hidden" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu">
+        <svg id="menuIcon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav id="mobileMenu" class="hidden flex-col gap-1 border-t border-white/[.06] px-5 pb-5 pt-3 md:hidden" aria-label="Mobile navigation">
+      <a class="rounded-lg px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5" href="#home">Home</a>
+      <a class="rounded-lg px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5" href="#about">About</a>
+      <a class="rounded-lg px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5" href="#focus">Focus</a>
+      <a class="rounded-lg px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5" href="#projects">Projects</a>
+      <a class="rounded-lg px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5" href="#journal">Journal</a>
+      <a class="rounded-lg px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5" href="#contact">Contact</a>
+      <a class="mt-2 rounded-lg bg-aqua px-3 py-2.5 text-center text-sm font-semibold text-ink" href="https://tinyurl.com/Vk1709" target="_blank" rel="noopener noreferrer">View portfolio ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="relative flex min-h-[92svh] items-center overflow-hidden pt-24 sm:min-h-screen">
+      <div class="orb one"></div><div class="orb two"></div>
+      <div class="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[1.2fr_.8fr] lg:gap-10 lg:py-24">
+        <div class="relative z-10 text-center lg:text-left">
+          <div class="reveal mb-7 inline-flex items-center gap-2 rounded-full border border-aqua/20 bg-aqua/[.06] px-4 py-2 text-xs font-medium text-slate-200">
+            <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-aqua opacity-40"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-aqua"></span></span>
+            Electronics & Communication Engineering
+          </div>
+          <p class="reveal delay-1 mb-4 font-display text-lg font-medium text-slate-300 sm:text-xl">Hello, I'm <span class="text-aqua">Vineeth Kumar</span></p>
+          <h1 class="reveal delay-1 display text-5xl font-bold leading-[1.05] tracking-[-.055em] text-white sm:text-6xl lg:text-[5.3rem]">Curious mind.<br><span class="gradient-text">Practical builder.</span></h1>
+          <p class="reveal delay-2 mx-auto mt-7 max-w-xl text-base leading-8 text-slate-400 sm:text-lg lg:mx-0">I explore the space where electronics meets software—turning ideas into embedded systems, connected devices, and intelligent applications.</p>
+          <div class="reveal delay-3 mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+            <a href="#projects" class="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold">Explore my work <span aria-hidden="true">↗</span></a>
+            <a href="#contact" class="btn-secondary inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-slate-200">Let's connect <span aria-hidden="true" class="text-aqua">→</span></a>
+          </div>
+          <div class="reveal delay-3 mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-slate-500 lg:justify-start">
+            <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-aqua"></span>Embedded systems</span>
+            <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-skyglow"></span>IoT & automation</span>
+            <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-violet-300"></span>Computer vision</span>
+          </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
-            <a href="#hero" class="block py-2 text-gray-300 hover:text-sky-400">Home</a>
-            <a href="#about" class="block py-2 text-gray-300 hover:text-sky-400">About</a>
-            <a href="https://tinyurl.com/Vk1709" target="_blank" class="block py-2 font-semibold text-sky-400 hover:text-sky-300">Portfolio</a>
-            <a href="#hobbies" class="block py-2 text-gray-300 hover:text-sky-400">Hobbies</a>
-            <a href="#blog" class="block py-2 text-gray-300 hover:text-sky-400">Blog</a>
-            <a href="#contact" class="block py-2 text-gray-300 hover:text-sky-400">Contact</a>
+        <div class="reveal relative mx-auto w-full max-w-md lg:max-w-none">
+          <div class="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-aqua/10 via-transparent to-blue-400/10 blur-2xl"></div>
+          <div class="glass relative overflow-hidden rounded-[2rem] p-5 shadow-glow sm:p-7">
+            <div class="mb-7 flex items-center justify-between">
+              <div class="flex gap-1.5"><span class="h-2 w-2 rounded-full bg-rose-400/70"></span><span class="h-2 w-2 rounded-full bg-amber-300/70"></span><span class="h-2 w-2 rounded-full bg-emerald-300/70"></span></div>
+              <span class="font-mono text-[10px] tracking-widest text-slate-500">IDEA → BUILD → LEARN</span>
+            </div>
+            <div class="relative grid aspect-square place-items-center overflow-hidden rounded-2xl border border-white/[.06] bg-[#0b1321]">
+              <div class="absolute inset-0 opacity-40" style="background-image:radial-gradient(rgba(140,233,219,.24) 1px,transparent 1px);background-size:20px 20px"></div>
+              <div class="absolute h-[72%] w-[72%] rounded-full border border-dashed border-aqua/20 animate-[spin_45s_linear_infinite]"></div>
+              <div class="absolute h-[54%] w-[54%] rounded-full border border-sky-300/20 animate-[spin_32s_linear_infinite_reverse]"></div>
+              <div class="relative grid h-36 w-36 place-items-center rounded-[2rem] border border-aqua/25 bg-gradient-to-br from-aqua/[.14] to-blue-400/[.06] shadow-[0_0_65px_rgba(99,230,210,.12)] sm:h-44 sm:w-44">
+                <svg viewBox="0 0 120 120" class="w-24 text-aqua sm:w-28" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <rect x="30" y="30" width="60" height="60" rx="9"/><rect x="42" y="42" width="36" height="36" rx="3" stroke-opacity=".55"/>
+                  <path d="M48 30V18M60 30V12M72 30V18M48 90v12M60 90v16M72 90v12M30 48H18M30 60H10M30 72H18M90 48h12M90 60h18M90 72h12"/>
+                  <path d="M51 60h18M60 51v18"/><circle cx="60" cy="60" r="4" fill="currentColor" stroke="none"/>
+                </svg>
+                <span class="absolute -bottom-3 rounded-full border border-aqua/20 bg-[#101827] px-3 py-1 font-mono text-[9px] tracking-[.2em] text-aqua">SYSTEMS THINKING</span>
+              </div>
+              <span class="absolute left-[9%] top-[20%] rounded-lg border border-white/10 bg-panel/90 px-3 py-2 font-mono text-[10px] text-slate-300">01 / DESIGN</span>
+              <span class="absolute bottom-[18%] right-[7%] rounded-lg border border-white/10 bg-panel/90 px-3 py-2 font-mono text-[10px] text-slate-300">02 / PROTOTYPE</span>
+              <span class="absolute right-[8%] top-[22%] text-xs text-aqua">✳</span><span class="absolute bottom-[23%] left-[10%] text-xs text-sky-300">＋</span>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-4">
+              <div><p class="text-xs text-slate-500">Currently exploring</p><p class="mt-1 font-display text-sm font-semibold text-slate-100">Connected & intelligent systems</p></div>
+              <span class="rounded-xl border border-white/10 p-3 text-aqua"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/><circle cx="12" cy="12" r="5"/></svg></span>
+            </div>
+          </div>
+          <div class="absolute -left-5 top-[22%] hidden rounded-xl border border-white/10 bg-panel/90 px-3 py-2 shadow-xl sm:block"><span class="font-mono text-[10px] text-aqua">0101</span><span class="ml-2 text-[10px] text-slate-400">Build with purpose</span></div>
+          <div class="absolute -right-4 bottom-[17%] hidden rounded-xl border border-white/10 bg-panel/90 px-3 py-2 shadow-xl sm:block"><span class="mr-2 text-aqua">⌁</span><span class="font-mono text-[10px] text-slate-400">Always learning</span></div>
         </div>
-    </header>
+      </div>
+      <a href="#about" class="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[.22em] text-slate-500 sm:flex">Scroll to explore <span class="animate-bounce text-aqua">↓</span></a>
+    </section>
 
-    <main>
-        <!-- Hero -->
-        <section id="hero" class="min-h-screen flex items-center bg-gray-900">
-            <div class="container mx-auto px-6 text-center">
-                <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-4">
-                    Hi, I'm Vineeth.
-                </h1>
-                <p class="text-xl md:text-2xl font-medium text-sky-400 mb-8">
-                    I love <span id="typed-text"></span>
-                </p>
-                <a href="https://tinyurl.com/Vk1709" target="_blank" class="bg-sky-500 text-white font-semibold px-8 py-3 rounded-lg hover:bg-sky-600 transition-all duration-300 transform hover:scale-105">
-                    View My Work
-                </a>
-            </div>
-        </section>
-
-        <!-- About -->
-        <section id="about" class="py-20 lg:py-32">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-12 reveal">
-                    <h2 class="text-3xl md:text-4xl font-bold text-white">About Me</h2>
-                    <div class="w-24 h-1 bg-sky-500 mx-auto mt-4 rounded"></div>
-                </div>
-                <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-16">
-                    <div class="md:w-1/3 reveal">
-                        <img src="https://placehold.co/600x600/1e293b/d1d5db?text=Vineeth" 
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x600/1e293b/d1d5db?text=Image+Not+Found';"
-                             alt="Vineeth Portrait" class="rounded-full shadow-2xl mx-auto w-64 h-64 md:w-full md:h-auto object-cover">
-                    </div>
-                    <div class="md:w-2/3 text-lg text-gray-300 space-y-6 reveal">
-                        <p>Hello! I'm Vineeth, currently pursuing a B.Tech in Electronics and Communication Engineering. I’m passionate about technology, embedded systems, and building practical solutions.</p>
-                        <p>I’ve worked on projects involving <strong>8051 microcontrollers</strong>, <strong>ESP8266/ESP32 SmartRelay automation</strong>, <strong>Simulink-based communication systems</strong>, and <strong>computer vision</strong> (YOLO, OpenCV, TensorFlow).</p>
-                        <p>Beyond academics, I love exploring new tech trends, writing blogs, and experimenting with creative projects that combine electronics, coding, and real-world applications.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Hobbies -->
-        <section id="hobbies" class="py-20 lg:py-32 bg-gray-900">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-12 reveal">
-                    <h2 class="text-3xl md:text-4xl font-bold text-white">Hobbies & Interests</h2>
-                    <p class="text-lg text-gray-400 mt-2">Things I enjoy outside academics.</p>
-                    <div class="w-24 h-1 bg-sky-500 mx-auto mt-4 rounded"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-center">
-                    <div class="bg-gray-800 p-8 rounded-lg reveal transform hover:-translate-y-2 transition-transform duration-300">
-                        <h3 class="text-2xl font-bold text-white mb-2">Tech Projects</h3>
-                        <p class="text-gray-400">I enjoy creating embedded systems, automation setups, and experimenting with IoT and microcontrollers.</p>
-                    </div>
-                    <div class="bg-gray-800 p-8 rounded-lg reveal transform hover:-translate-y-2 transition-transform duration-300">
-                        <h3 class="text-2xl font-bold text-white mb-2">Blogging</h3>
-                        <p class="text-gray-400">I like sharing my learnings, project experiences, and insights on electronics and software development.</p>
-                    </div>
-                    <div class="bg-gray-800 p-8 rounded-lg reveal transform hover:-translate-y-2 transition-transform duration-300">
-                        <h3 class="text-2xl font-bold text-white mb-2">Reading & Exploring</h3>
-                        <p class="text-gray-400">From research papers to blogs and books, I love exploring new ideas and staying curious.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Blog -->
-        <section id="blog" class="py-20 lg:py-32">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-12 reveal">
-                    <h2 class="text-3xl md:text-4xl font-bold text-white">From The Blog</h2>
-                    <p class="text-lg text-gray-400 mt-2">Some of my thoughts and projects.</p>
-                    <div class="w-24 h-1 bg-sky-500 mx-auto mt-4 rounded"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <div class="bg-gray-800 rounded-lg overflow-hidden group reveal">
-                        <div class="p-6">
-                            <p class="text-sm text-sky-400 mb-2">IoT | 2025</p>
-                            <h3 class="text-xl font-bold text-white mb-3">SmartRelay with ESP8266 & Arduino</h3>
-                            <p class="text-gray-400 mb-4">How I built a Wi-Fi enabled relay control system with mobile app support.</p>
-                        </div>
-                    </div>
-                    <div class="bg-gray-800 rounded-lg overflow-hidden group reveal">
-                        <div class="p-6">
-                            <p class="text-sm text-sky-400 mb-2">Communication Systems | 2025</p>
-                            <h3 class="text-xl font-bold text-white mb-3">QAM Transmitter & Receiver in Simulink</h3>
-                            <p class="text-gray-400 mb-4">Designing and simulating a QAM system from scratch using MATLAB/Simulink.</p>
-                        </div>
-                    </div>
-                    <div class="bg-gray-800 rounded-lg overflow-hidden group reveal">
-                        <div class="p-6">
-                            <p class="text-sm text-sky-400 mb-2">AI & Vision | 2025</p>
-                            <h3 class="text-xl font-bold text-white mb-3">Fish Sorting with Computer Vision</h3>
-                            <p class="text-gray-400 mb-4">Using YOLO and OpenCV to classify fish species for automation projects.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="py-20 lg:py-32 bg-gray-900">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-12 reveal">
-                    <h2 class="text-3xl md:text-4xl font-bold text-white">Get In Touch</h2>
-                    <p class="text-lg text-gray-400 mt-2">I'd love to connect with you.</p>
-                    <div class="w-24 h-1 bg-sky-500 mx-auto mt-4 rounded"></div>
-                </div>
-                <div class="max-w-2xl mx-auto text-center reveal">
-                    <p class="text-xl text-gray-300 mb-8">
-                        Whether it’s about projects, collaboration, or just to say hi, feel free to reach out.
-                    </p>
-                    <a href="mailto:vineeth@example.com" class="inline-block bg-sky-500 text-white font-semibold text-lg px-10 py-4 rounded-lg hover:bg-sky-600 transition-all duration-300 transform hover:scale-105">
-                        vineeth@example.com
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="bg-gray-900 border-t border-gray-800">
-        <div class="container mx-auto px-6 py-8 text-center text-gray-400">
-            <p>&copy; 2025 Vineeth. All Rights Reserved.</p>
+    <section id="about" class="relative py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mb-14 max-w-2xl"><p class="eyebrow mb-4">A little about me</p><h2 class="section-title font-bold text-white">Learning by <span class="gradient-text">building things.</span></h2></div>
+        <div class="grid gap-10 lg:grid-cols-[1.15fr_.85fr] lg:gap-20">
+          <div class="reveal space-y-5 text-base leading-8 text-slate-400 sm:text-lg">
+            <p>I'm Vineeth, a B.Tech student in Electronics and Communication Engineering with a strong interest in technology that solves practical problems.</p>
+            <p>My learning spans microcontrollers, IoT automation, communication systems, and computer vision. I enjoy understanding how things work, experimenting with tools, and connecting hardware and software into useful prototypes.</p>
+            <p>I see every project as an opportunity to ask better questions, learn a new skill, and improve through iteration.</p>
+            <a href="https://tinyurl.com/Vk1709" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 pt-2 text-sm font-semibold text-aqua">Visit my portfolio <span class="transition-transform group-hover:translate-x-1">→</span></a>
+          </div>
+          <div class="reveal delay-1 grid grid-cols-2 gap-3 sm:gap-4">
+            <div class="card rounded-2xl p-5 sm:p-6"><div class="icon-tile mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></div><p class="font-display text-sm font-semibold text-white">Hardware + software</p><p class="mt-2 text-xs leading-5 text-slate-500">Bringing connected components together.</p></div>
+            <div class="card mt-8 rounded-2xl p-5 sm:p-6"><div class="icon-tile mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-7"/></svg></div><p class="font-display text-sm font-semibold text-white">Experimentation</p><p class="mt-2 text-xs leading-5 text-slate-500">Learning through testing and iteration.</p></div>
+            <div class="card rounded-2xl p-5 sm:p-6"><div class="icon-tile mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a7 7 0 0 0-4 12.75V19h8v-3.25A7 7 0 0 0 12 3Z"/><path d="M9 22h6m-5-7h4"/></svg></div><p class="font-display text-sm font-semibold text-white">Curiosity</p><p class="mt-2 text-xs leading-5 text-slate-500">Exploring ideas beyond the syllabus.</p></div>
+            <div class="card mt-8 rounded-2xl p-5 sm:p-6"><div class="icon-tile mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div><p class="font-display text-sm font-semibold text-white">Knowledge sharing</p><p class="mt-2 text-xs leading-5 text-slate-500">Documenting ideas and project learnings.</p></div>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const typedTextSpan = document.getElementById('typed-text');
-        const textArray = ["building IoT projects.", "working on communication systems.", "exploring computer vision.", "learning new technologies."];
-        const typingDelay = 100;
-        const erasingDelay = 50;
-        const newTextDelay = 2000;
-        let textArrayIndex = 0;
-        let charIndex = 0;
+    <section id="focus" class="border-y border-white/[.05] bg-white/[.018] py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mb-12 text-center"><p class="eyebrow mb-4">What I explore</p><h2 class="section-title font-bold text-white">Areas of <span class="gradient-text">interest</span></h2><p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">A mix of core electronics, software, and emerging technologies that keep me learning.</p></div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="card reveal rounded-2xl p-6"><div class="icon-tile mb-6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></div><h3 class="font-display text-lg font-semibold text-white">Embedded Systems</h3><p class="mt-3 text-sm leading-6 text-slate-400">Microcontrollers, interfacing, firmware, and hardware-level problem solving.</p><p class="mt-5 text-xs text-aqua">8051 · Arduino · ESP32</p></article>
+          <article class="card reveal delay-1 rounded-2xl p-6"><div class="icon-tile mb-6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12a7 7 0 0 1 14 0M2 12a10 10 0 0 1 20 0M8 12a4 4 0 0 1 8 0M12 12v8"/><circle cx="12" cy="20" r="1"/></svg></div><h3 class="font-display text-lg font-semibold text-white">IoT & Automation</h3><p class="mt-3 text-sm leading-6 text-slate-400">Connected devices, sensor-based systems, and remote monitoring and control.</p><p class="mt-5 text-xs text-aqua">ESP8266 · Wi-Fi · Sensors</p></article>
+          <article class="card reveal delay-2 rounded-2xl p-6"><div class="icon-tile mb-6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h18M3 16h18M8 3v18m8-18v18"/><path d="m3 12 5-4 8 8 5-4"/></svg></div><h3 class="font-display text-lg font-semibold text-white">Communication</h3><p class="mt-3 text-sm leading-6 text-slate-400">Signal processing, digital modulation, and system modelling and simulation.</p><p class="mt-5 text-xs text-aqua">MATLAB · Simulink · QAM</p></article>
+          <article class="card reveal delay-3 rounded-2xl p-6"><div class="icon-tile mb-6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><circle cx="16" cy="9" r="1"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg></div><h3 class="font-display text-lg font-semibold text-white">Computer Vision</h3><p class="mt-3 text-sm leading-6 text-slate-400">Image processing and vision-based classification for intelligent applications.</p><p class="mt-5 text-xs text-aqua">YOLO · OpenCV · TensorFlow</p></article>
+        </div>
+      </div>
+    </section>
 
-        function type() {
-            if (charIndex < textArray[textArrayIndex].length) {
-                if(!typedTextSpan.classList.contains('typed-cursor')) typedTextSpan.classList.add('typed-cursor');
-                typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
-                charIndex++;
-                setTimeout(type, typingDelay);
-            } else {
-                typedTextSpan.classList.remove('typed-cursor');
-                setTimeout(erase, newTextDelay);
-            }
+    <section id="projects" class="py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p class="eyebrow mb-4">Selected work</p><h2 class="section-title font-bold text-white">Projects & <span class="gradient-text">experiments</span></h2><p class="mt-4 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">A snapshot of the areas I've explored through academic and personal projects.</p></div><a href="https://tinyurl.com/Vk1709" target="_blank" rel="noopener noreferrer" class="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-aqua">Full portfolio <span class="transition-transform group-hover:translate-x-1">↗</span></a></div>
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article class="card reveal group overflow-hidden rounded-2xl">
+            <div class="relative flex h-48 items-center justify-center overflow-hidden border-b border-white/[.06] bg-gradient-to-br from-[#102b38] via-[#10202e] to-[#11172a]">
+              <div class="absolute inset-0 opacity-30" style="background-image:linear-gradient(rgba(99,230,210,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(99,230,210,.12) 1px,transparent 1px);background-size:22px 22px"></div>
+              <div class="relative flex items-center gap-3 transition-transform duration-500 group-hover:scale-110"><div class="grid h-16 w-16 place-items-center rounded-2xl border border-aqua/30 bg-aqua/10 text-aqua"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="7" y="7" width="22" height="22" rx="3"/><path d="M12 12h12v12H12zM18 2v5m0 22v5M2 18h5m22 0h5M12 18h12M18 12v12"/></svg></div><span class="font-mono text-xs text-aqua">Wi-Fi / I-O</span></div>
+              <span class="absolute left-5 top-5 font-mono text-[10px] tracking-widest text-slate-500">PROJECT_01</span>
+            </div>
+            <div class="p-6"><p class="text-xs font-semibold uppercase tracking-wider text-aqua">IoT · Automation</p><h3 class="mt-3 font-display text-xl font-semibold text-white">SmartRelay System</h3><p class="mt-3 text-sm leading-6 text-slate-400">A Wi-Fi enabled relay-control concept using ESP8266 and Arduino, designed for mobile-assisted switching and automation.</p><div class="mt-5 flex flex-wrap gap-2"><span class="rounded-full bg-white/[.05] px-3 py-1 text-[11px] text-slate-400">ESP8266</span><span class="rounded-full bg-white/[.05] px-3 py-1 text-[11px] text-slate-400">Arduino</span><span class="rounded-full bg-white/[.05] px-3 py-1 text-[11px] text-slate-400">IoT</span></div></div>
+          </article>
+          <article class="card reveal delay-1 group overflow-hidden rounded-2xl">
+            <div class="relative flex h-48 items-center justify-center overflow-hidden border-b border-white/[.06] bg-gradient-to-br from-[#18223e] via-[#131c32] to-[#11172a]">
+              <div class="absolute inset-0 opacity-30" style="background-image:radial-gradient(rgba(130,165,255,.45) 1px,transparent 1px);background-size:17px 17px"></div>
+              <svg class="relative w-48 text-sky-300 transition-transform duration-500 group-hover:scale-110" viewBox="0 0 220 100" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 50h15l8-28 16 56 18-56 16 56 18-28h22" stroke-opacity=".85"/><path d="M118 50h10l7-17 13 34 13-34 13 34 8-17h33" stroke="#63e6d2"/><path d="M5 82h210" stroke-opacity=".2" stroke-dasharray="3 5"/><circle cx="110" cy="50" r="4" fill="currentColor"/></svg>
+              <span class="absolute left-5 top-5 font-mono text-[10px] tracking-widest text-slate-500">PROJECT_02</span>
+            </div>
+            <div class="p-6"><p class="text-xs font-semibold uppercase tracking-wider text-aqua">Communication Systems</p><h3 class="mt-3 font-display text-xl font-semibold text-white">QAM in Simulink</h3><p class="mt-3 text-sm leading-6 text-slate-400">Modelling a QAM transmitter and receiver in MATLAB/Simulink to explore digital modulation and communication-system behaviour.</p><div class="mt-5 flex flex-wrap gap-2"><span class="rounded-full bg-white/[.05] px-3 py-1 text-[11px] text-slate-400">MATLAB</span><span class="rounded-full bg-white/[.05] px-3 py-1 text-[11px] text-slate-400">Simulink</span><span class="rounded-full bg-white/[.05] px-3 py-1 text-[11px] text-slate-400">QAM</span></div></div>
+          </article>
+          <article class="card reveal delay-2 group overflow-hidden rounded-2xl">
+            <div class="relative flex h-48 items-center justify-center overflow-hidden border-b border-white/[.06] bg-gradient-to-br from-[#29213b] via-[#1b1a34] to-[#11172a]">
+              <div class="absolute inset-0 opacity-25" style="background-image:linear-gradient(rgba(190,150,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(190,150,255,.2) 1px,transparent 1px);background-size:24px 24px"></div>
+              <div class="relative grid h-28 w-40 place-items-center rounded-xl border border-violet-300/30 bg-violet-300/[.06] transition-transform duration-500 group-hover:scale-110"><div class="absolute inset-3 rounded-lg border border-dashed border-violet-200/25"></div><svg width="80" height="65" viewBox="0 0 80 65" fill="none" stroke="#c4a7ff" stroke-width="1.5"><rect x="9" y="7" width="62" height="50" rx="5"/><circle cx="29" cy="25" r="7"/><path d="m17 48 15-12 10 7 9-10 13 15"/></svg><span class="absolute bottom-1 font-mono text-[8px] tracking-widest text-violet-200">VISION MODEL</span></div>
+              <span class="absolute left-5 top-5 font-mono text-[10px] tracking-widest text-slate-500">PROJECT_03</span>
+            </div>
+            <div class="p-6"><p class="text-xs font-semibold uppercase tracking-wider text-aqua">AI · Computer Vision</p><h3 class="mt-3 font-display text-xl font-semibold text-white">Fish Sorting with Vision</h3><p class="mt-3 text-sm leading-6 text-slate-400">Exploring YOLO and OpenCV for fish-species classification as part of a vision-assisted automation concept.</p><div class="mt-5 flex flex-wrap gap-2"><span class="rounded-full bg-white/[.05] px-3 py-1 text-[11px] text-slate-400">YOLO</span><span class="rounded-full bg-white/[.05] px-3 py-1 text-[11px] text-slate-400">OpenCV</span><span class="rounded-full bg-white/[.05] px-3 py-1 text-[11px] text-slate-400">TensorFlow</span></div></div>
+          </article>
+        </div>
+        <p class="reveal mt-5 text-xs leading-6 text-slate-500">Project summaries are concise overviews. Add verified outcomes, photos, repositories, or detailed case studies as they become available.</p>
+      </div>
+    </section>
+
+    <section id="journal" class="border-y border-white/[.05] bg-white/[.018] py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mb-12"><p class="eyebrow mb-4">Notes from the process</p><h2 class="section-title font-bold text-white">Ideas worth <span class="gradient-text">sharing.</span></h2><p class="mt-4 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">A journal-style space for documenting experiments, lessons, and technical explorations.</p></div>
+        <div class="grid gap-4 lg:grid-cols-3">
+          <article class="card reveal rounded-2xl p-6 sm:p-7"><div class="mb-5 flex items-center justify-between"><span class="eyebrow !text-[.65rem]">IoT & Embedded</span><span class="font-mono text-[10px] text-slate-600">NOTE / 01</span></div><h3 class="font-display text-lg font-semibold leading-snug text-white">Building a SmartRelay with ESP8266 & Arduino</h3><p class="mt-3 text-sm leading-6 text-slate-400">A project note on connecting microcontrollers, relay control, and Wi-Fi based interaction.</p><span class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-slate-500">Project reflection <span class="text-aqua">↗</span></span></article>
+          <article class="card reveal delay-1 rounded-2xl p-6 sm:p-7"><div class="mb-5 flex items-center justify-between"><span class="eyebrow !text-[.65rem]">Digital Communication</span><span class="font-mono text-[10px] text-slate-600">NOTE / 02</span></div><h3 class="font-display text-lg font-semibold leading-snug text-white">Exploring QAM with MATLAB/Simulink</h3><p class="mt-3 text-sm leading-6 text-slate-400">Understanding the building blocks of a digital transmitter and receiver through simulation.</p><span class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-slate-500">Learning note <span class="text-aqua">↗</span></span></article>
+          <article class="card reveal delay-2 rounded-2xl p-6 sm:p-7"><div class="mb-5 flex items-center justify-between"><span class="eyebrow !text-[.65rem]">AI & Vision</span><span class="font-mono text-[10px] text-slate-600">NOTE / 03</span></div><h3 class="font-display text-lg font-semibold leading-snug text-white">Computer Vision for Fish Classification</h3><p class="mt-3 text-sm leading-6 text-slate-400">Notes on applying object detection and image processing to a practical sorting scenario.</p><span class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-slate-500">Experiment note <span class="text-aqua">↗</span></span></article>
+        </div>
+        <p class="reveal mt-5 text-xs text-slate-500">These are topic previews, not live articles yet. Link each card to a published post when available.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="relative overflow-hidden py-24 sm:py-32">
+      <div class="absolute left-1/2 top-1/2 h-[430px] w-[430px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-aqua/[.045] blur-3xl"></div>
+      <div class="reveal relative mx-auto max-w-4xl px-5 text-center sm:px-8">
+        <p class="eyebrow mb-4">Have an idea?</p><h2 class="section-title font-bold text-white">Let's make something <span class="gradient-text">meaningful.</span></h2>
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-400">I'm open to conversations about technology, projects, learning, and collaboration. If something here caught your attention, I'd be glad to hear from you.</p>
+        <!-- Replace the placeholder email below with your real contact address before publishing. -->
+        <a href="mailto:vineeth@example.com" class="btn-primary mt-9 inline-flex items-center gap-3 rounded-full px-7 py-4 text-sm font-bold">vineeth@example.com <span aria-hidden="true">↗</span></a>
+        <p class="mt-4 text-xs text-slate-600">Update this placeholder email address before publishing.</p>
+        <a href="https://tinyurl.com/Vk1709" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition hover:text-aqua">Explore my extended portfolio <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/[.06] bg-[#070b13]/70">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-7 text-center sm:flex-row sm:px-8 sm:text-left">
+      <a href="#home" class="font-display text-sm font-semibold text-slate-300">Vineeth Kumar<span class="text-aqua">.</span></a>
+      <p class="text-xs text-slate-600">© <span id="year"></span> Vineeth Kumar. Built with curiosity.</p>
+      <a href="#home" class="inline-flex items-center gap-2 text-xs text-slate-500 transition hover:text-aqua">Back to top <span>↑</span></a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const header = document.getElementById('header');
+      const progress = document.getElementById('progress');
+      const menuButton = document.getElementById('menuButton');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIcon = document.getElementById('menuIcon');
+      const navLinks = [...document.querySelectorAll('header nav a[href^="#"]')];
+      const sections = [...document.querySelectorAll('main section[id]')];
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      function updateScrollUI() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.transform = `scaleX(${scrollable > 0 ? window.scrollY / scrollable : 0})`;
+        header.classList.toggle('shadow-[0_12px_35px_rgba(0,0,0,.25)]', window.scrollY > 12);
+      }
+      updateScrollUI();
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', updateScrollUI);
+
+      function closeMenu() {
+        mobileMenu.classList.remove('menu-open');
+        mobileMenu.classList.add('hidden');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation');
+        menuIcon.innerHTML = '<path d="M4 7h16M4 12h16M4 17h16"/>';
+      }
+      menuButton.addEventListener('click', () => {
+        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+        if (isOpen) closeMenu();
+        else {
+          mobileMenu.classList.remove('hidden');
+          mobileMenu.classList.add('menu-open');
+          menuButton.setAttribute('aria-expanded', 'true');
+          menuButton.setAttribute('aria-label', 'Close navigation');
+          menuIcon.innerHTML = '<path d="m6 6 12 12M18 6 6 18"/>';
         }
-        function erase() {
-            if (charIndex > 0) {
-                if(!typedTextSpan.classList.contains('typed-cursor')) typedTextSpan.classList.add('typed-cursor');
-                typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
-                charIndex--;
-                setTimeout(erase, erasingDelay);
-            } else {
-                typedTextSpan.classList.remove('typed-cursor');
-                textArrayIndex++;
-                if (textArrayIndex >= textArray.length) textArrayIndex = 0;
-                setTimeout(type, typingDelay + 1100);
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        const revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
             }
-        }
-        if (textArray.length) setTimeout(type, newTextDelay + 250);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      }
 
-        // Mobile Menu
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Header Shadow
-        const header = document.getElementById('header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) header.classList.add('shadow-lg');
-            else header.classList.remove('shadow-lg');
-        });
-
-        // Reveal Animation
-        const revealElements = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-        }, { threshold: 0.1 });
-        revealElements.forEach(el => revealObserver.observe(el));
-
-        // Active Nav Link
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.nav-link');
-        const navObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    navLinks.forEach(link => {
-                        link.classList.remove('nav-link-active');
-                        if (link.getAttribute('href').substring(1) === entry.target.id) {
-                            link.classList.add('nav-link-active');
-                        }
-                    });
-                }
+      if ('IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            document.querySelectorAll('.nav-link').forEach(link => {
+              const active = link.getAttribute('href') === `#${entry.target.id}`;
+              link.classList.toggle('active', active);
+              if (active) link.setAttribute('aria-current', 'location');
+              else link.removeAttribute('aria-current');
             });
-        }, { rootMargin: '-50% 0px -50% 0px' });
-        sections.forEach(section => navObserver.observe(section));
-    });
-    </script>
+          });
+        }, { rootMargin: '-42% 0px -48% 0px', threshold: 0 });
+        sections.forEach(section => sectionObserver.observe(section));
+      }
+    })();
+  </script>
 </body>
 </html>
